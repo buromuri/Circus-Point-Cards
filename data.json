@@ -11,10 +11,16 @@
     { "id": "minus100", "value": -100, "image": "assets/minus100.webp" }
   ],
   "people": [
-    { "name": "Pippa",  "stamps": { "plus100": 1, "plus50": 2, "plus10": 4, "plus1": 7 } },
-    { "name": "Marlow", "stamps": { "plus50": 1, "plus10": 3, "plus1": 2, "minus10": 1 } },
-    { "name": "Juniper","stamps": { "plus10": 2, "plus1": 5, "minus1": 3, "minus50": 1 } },
-    { "name": "Bean",   "stamps": { "plus1": 1 } },
-    { "name": "Tilly",  "stamps": {} }
+    { "name": "SweetFromTheCircus",  "stamps": { "plus100": 1000, "plus1": 1 } },
+    { "name": "The Ourplest Cat", "stamps": { "minus50": 2, "minus100": 2, "plus100": 1, "minus1": 1, "plus1": 1, "plus10": 1 } },
+    { "name": "The Dad Joker","stamps": { "plus100": 1 } },
+    { "name": "Cronos Popcorn Thief",   "stamps": { "plus1": 1, "plus100": 1 } },
+    { "name": "Ace The Phoenix V-PUNKZ (Puppy)",  "stamps": { "plus1": 1 } },
+    { "name": "Xobo",  "stamps": { "minus100": 1, "minus1": 1 } },
+    { "name": "The Manager of La Manchaland",  "stamps": { "minus10": 1, "minus100": 1 } },
+    { "name": "Haru that avoids taxes.",  "stamps": { "minus50": 2 } },
+    { "name": "THE shadow the edgehog",  "stamps": { "minus100": 1,"plus1": 1,"plus10": 1 } },
+    { "name": "Ashhkier",  "stamps": { "minus100": 1 } },
+    { "name": "purranormal",  "stamps": { "plus1": 1 } }
   ]
 }
