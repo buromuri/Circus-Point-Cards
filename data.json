@@ -1,0 +1,20 @@
+{
+  "title": "Good Freak Points",
+  "stamps": [
+    { "id": "plus100",  "value": 100,  "image": "assets/plus100.webp" },
+    { "id": "plus50",   "value": 50,   "image": "assets/plus50.webp" },
+    { "id": "plus10",   "value": 10,   "image": "assets/plus10.webp" },
+    { "id": "plus1",    "value": 1,    "image": "assets/plus1.webp" },
+    { "id": "minus1",   "value": -1,   "image": "assets/minus1.webp" },
+    { "id": "minus10",  "value": -10,  "image": "assets/minus10.webp" },
+    { "id": "minus50",  "value": -50,  "image": "assets/minus50.webp" },
+    { "id": "minus100", "value": -100, "image": "assets/minus100.webp" }
+  ],
+  "people": [
+    { "name": "Pippa",  "stamps": { "plus100": 1, "plus50": 2, "plus10": 4, "plus1": 7 } },
+    { "name": "Marlow", "stamps": { "plus50": 1, "plus10": 3, "plus1": 2, "minus10": 1 } },
+    { "name": "Juniper","stamps": { "plus10": 2, "plus1": 5, "minus1": 3, "minus50": 1 } },
+    { "name": "Bean",   "stamps": { "plus1": 1 } },
+    { "name": "Tilly",  "stamps": {} }
+  ]
+}

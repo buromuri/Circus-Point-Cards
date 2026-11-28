@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circus Points Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #4a3b6b;
+    --ink-soft: #7a6b99;
+    --pink: #ff6fb1;
+    --pink-pale: #ffe3f1;
+    --crimson: #f0305f;
+    --panel: rgba(255,255,255,.88);
+    --line: #e9d9f5;
+  }
+  * { box-sizing: border-box; }
+  html { background: #fbe6f1; }
+  body {
+    margin: 0;
+    font-family: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+    color: var(--ink);
+    background: url("assets/background.jpg") center / cover fixed;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 64px; }
+
+  header { text-align: center; }
+  header img { width: min(380px, 80%); height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 6px 0 rgba(74,59,107,.12)); }
+  header h1 { margin: 4px 0 0; font-size: 1.5rem; font-weight: 600; }
+
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    margin: 22px 0 14px; padding: 10px 12px;
+    background: var(--panel); border: 3px solid var(--ink); border-radius: 20px;
+    box-shadow: 0 5px 0 var(--ink);
+  }
+  .toolbar input, .toolbar select {
+    font: inherit; color: var(--ink);
+    padding: 8px 14px; border: 2px solid var(--line); border-radius: 14px; background: #fff;
+  }
+  .toolbar input { flex: 1 1 200px; min-width: 0; }
+  .toolbar input:focus-visible, .toolbar select:focus-visible { outline: 3px solid var(--pink); outline-offset: 1px; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; justify-content: center; }
+  .legend li { background: var(--panel); border-radius: 14px; padding: 2px 10px 2px 2px; display: flex; align-items: center; gap: 4px; font-weight: 500; font-size: .9rem; }
+  .legend img { width: 34px; height: 34px; object-fit: contain; mix-blend-mode: multiply; }
+
+  .rows { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .row {
+    display: grid; grid-template-columns: minmax(130px, 200px) 1fr; gap: 12px; align-items: center;
+    background: var(--panel); border: 3px solid var(--ink); border-radius: 24px; padding: 10px 16px 10px 18px;
+    box-shadow: 0 5px 0 var(--ink);
+  }
+  .who h2 { margin: 0; font-size: 1.35rem; font-weight: 700; overflow-wrap: anywhere; }
+  .total { display: inline-block; margin-top: 4px; padding: 1px 12px; border-radius: 999px; font-weight: 600; color: #fff; background: var(--pink); }
+  .total.neg { background: var(--crimson); }
+  .total.zero { background: var(--ink-soft); }
+
+  .tray { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; min-height: 84px; }
+  .stamp { position: relative; width: 84px; height: 84px; }
+  .stamp img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; transition: transform .15s; }
+  .stamp:hover img { transform: rotate(-6deg) scale(1.08); }
+  .stamp .n {
+    position: absolute; right: 0; bottom: 2px; min-width: 28px; padding: 0 7px; text-align: center;
+    font-weight: 700; font-size: .9rem; color: #fff; background: var(--ink); border: 2px solid #fff; border-radius: 999px;
+  }
+  .empty { color: var(--ink-soft); font-style: italic; }
+
+  .message { text-align: center; background: var(--panel); border: 3px solid var(--ink); border-radius: 20px; padding: 18px; }
+  .message code { background: var(--pink-pale); padding: 1px 6px; border-radius: 6px; }
+
+  @media (max-width: 560px) {
+    .row { grid-template-columns: 1fr; }
+    .stamp { width: 72px; height: 72px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .stamp img { transition: none; } .stamp:hover img { transform: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="assets/logo.png" alt="Sweet from the Circus">
+    <h1 id="title">Good Freak Points</h1>
+  </header>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Find a person" aria-label="Find a person">
+    <select id="sort" aria-label="Sort by">
+      <option value="total-desc">Most points first</option>
+      <option value="total-asc">Fewest points first</option>
+      <option value="name">Name A–Z</option>
+      <option value="json">Order in JSON file</option>
+    </select>
+  </div>
+
+  <ul class="legend" id="legend"></ul>
+  <main><ul class="rows" id="rows"></ul></main>
+</div>
+
+<script>
+(async function () {
+  const rowsEl = document.getElementById('rows');
+  const legendEl = document.getElementById('legend');
+  const searchEl = document.getElementById('search');
+  const sortEl = document.getElementById('sort');
+  let data, stampById = {};
+
+  function showMessage(html) {
+    rowsEl.innerHTML = '';
+    const li = document.createElement('li');
+    li.className = 'message';
+    li.innerHTML = html;
+    rowsEl.appendChild(li);
+  }
+
+  try {
+    const res = await fetch('data.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    data = await res.json();
+  } catch (err) {
+    showMessage('Couldn\u2019t load <code>data.json</code>. Open this page through a web server (for example run <code>python3 -m http.server</code> in this folder), not by double-clicking the file.');
+    return;
+  }
+
+  if (data.title) {
+    document.getElementById('title').textContent = data.title;
+  }
+  // Stamps are shown highest value first, so the biggest ones lead each row.
+  const stamps = [...data.stamps].sort((a, b) => b.value - a.value);
+  stamps.forEach(s => stampById[s.id] = s);
+
+  const fmt = v => (v > 0 ? '+' : '') + v;
+
+  stamps.forEach(s => {
+    const li = document.createElement('li');
+    const img = document.createElement('img');
+    img.src = s.image; img.alt = '';
+    li.append(img, fmt(s.value));
+    legendEl.appendChild(li);
+  });
+
+  const people = data.people.map((p, i) => {
+    const counts = p.stamps || {};
+    const total = Object.entries(counts).reduce((sum, [id, n]) => sum + (stampById[id] ? stampById[id].value * n : 0), 0);
+    return { name: p.name, counts, total, index: i };
+  });
+
+  function render() {
+    const q = searchEl.value.trim().toLowerCase();
+    const mode = sortEl.value;
+    const list = people.filter(p => p.name.toLowerCase().includes(q));
+    list.sort((a, b) =>
+      mode === 'total-desc' ? b.total - a.total || a.name.localeCompare(b.name) :
+      mode === 'total-asc'  ? a.total - b.total || a.name.localeCompare(b.name) :
+      mode === 'name'       ? a.name.localeCompare(b.name) :
+                              a.index - b.index);
+
+    rowsEl.innerHTML = '';
+    if (!list.length) { showMessage('No one matches that name.'); return; }
+
+    list.forEach(p => {
+      const li = document.createElement('li');
+      li.className = 'row';
+
+      const who = document.createElement('div');
+      who.className = 'who';
+      const h = document.createElement('h2'); h.textContent = p.name;
+      const t = document.createElement('span');
+      t.className = 'total' + (p.total < 0 ? ' neg' : p.total === 0 ? ' zero' : '');
+      t.textContent = fmt(p.total) + ' points';
+      who.append(h, t);
+
+      const tray = document.createElement('div');
+      tray.className = 'tray';
+      let any = false;
+      stamps.forEach(s => {
+        const n = p.counts[s.id] || 0;
+        if (n <= 0) return;
+        any = true;
+        const d = document.createElement('div');
+        d.className = 'stamp';
+        d.title = n + ' \u00d7 ' + fmt(s.value);
+        const img = document.createElement('img');
+        img.src = s.image; img.alt = n + ' stamps worth ' + fmt(s.value) + ' each';
+        d.appendChild(img);
+        if (n > 1) {
+          const b = document.createElement('span');
+          b.className = 'n'; b.textContent = '\u00d7' + n;
+          d.appendChild(b);
+        }
+        tray.appendChild(d);
+      });
+      if (!any) { tray.innerHTML = '<span class="empty">No stamps yet</span>'; }
+
+      li.append(who, tray);
+      rowsEl.appendChild(li);
+    });
+  }
+
+  searchEl.addEventListener('input', render);
+  sortEl.addEventListener('change', render);
+  render();
+})();
+</script>
+</body>
+</html>
