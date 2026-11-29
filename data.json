@@ -12,7 +12,7 @@
   ],
   "people": [
     { "name": "SweetFromTheCircus",  "stamps": { "plus100": 1002, "plus1": 2 } },
-    { "name": "The Ourplest Cat", "stamps": { "minus50": 2, "minus100": 2, "plus100": 5, "minus1": 1, "plus1": 1, "plus10": 1 } },
+    { "name": "The Ourplest Cat", "stamps": { "minus50": 2, "minus100": 2, "plus100": 5, "minus1": 1, "plus1": 2, "plus10": 1 } },
     { "name": "The Dad Joker","stamps": { "plus100": 3 } },
     { "name": "Cronos Popcorn Thief",   "stamps": { "plus1": 1, "plus100": 2 } },
     { "name": "Ace The Phoenix V-PUNKZ (Puppy)",  "stamps": { "plus1": 1 } },
@@ -20,9 +20,10 @@
     { "name": "The Manager of La Manchaland",  "stamps": { "minus10": 1, "minus100": 3 } },
     { "name": "Haru that avoids taxes.",  "stamps": { "minus50": 2 } },
     { "name": "THE shadow the edgehog",  "stamps": { "minus100": 4,"plus1": 1,"plus10": 1 } },
-    { "name": "Ashhkier",  "stamps": { "minus100": 1 } },
+    { "name": "Ashhkier",  "stamps": { "minus100": 1, "plus1": 1 } },
     { "name": "purranormal",  "stamps": { "plus1": 1 } },
     { "name": "Paddiboo",  "stamps": { "plus1": 1, "plus100": 1 } },
-    { "name": "Jargen",  "stamps": { "plus1": 1 } }
+    { "name": "Jargen",  "stamps": { "plus1": 1 } },
+    { "name": "Shark King",  "stamps": { "plus10": 1, "minus1": 2 } }
   ]
 }
